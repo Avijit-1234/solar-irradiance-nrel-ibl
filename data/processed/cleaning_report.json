@@ -1,0 +1,31 @@
+{
+  "nrel": {
+    "nrel_raw_rows_full_year": 17568,
+    "nrel_clean_rows_full_year": 17568
+  },
+  "wsn": {
+    "wsn_raw_rows": 2313682,
+    "wsn_clean_rows": 1608565,
+    "wsn_removed_rows": 705117,
+    "wsn_removed_pct": 30.48,
+    "fault_breakdown": {
+      "missing_or_corrupt_fields": 93879,
+      "invalid_moteid_outside_1_54": 10392,
+      "low_or_abnormal_voltage": 695394,
+      "extreme_temp_outside_0_50C": 408663,
+      "invalid_humidity_outside_0_100": 299983,
+      "negative_light": 0
+    },
+    "wsn_start": "2004-02-28 00:58:46.002832",
+    "wsn_end": "2004-03-23 23:18:14.160969",
+    "wsn_30min_buckets": 1198
+  },
+  "merge": {
+    "nrel_window_rows": 1198,
+    "missing_wsn_intervals_before_interp": 105,
+    "interpolated_short_gaps": 21,
+    "dropped_long_outage_intervals": 84,
+    "final_merged_rows": 1114,
+    "final_date_range": "2004-02-28 00:30:00 to 2004-03-23 23:00:00"
+  }
+}

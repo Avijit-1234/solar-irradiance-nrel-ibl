@@ -1,0 +1,59 @@
+{
+  "total_intervals": 1114,
+  "mean_ghi_wm2": 221.28,
+  "max_ghi_wm2": 873.0,
+  "daytime_mean_ghi_wm2": 451.47,
+  "peak_pv_power_kw": 1.537,
+  "total_pv_energy_kwh": 223.02,
+  "avg_daily_energy_kwh": 9.61,
+  "correlations_with_ghi": {
+    "wsn_light_mean": {
+      "pearson_r": 0.8967,
+      "pearson_p": 0.0,
+      "spearman_rho": 0.9031,
+      "spearman_p": 0.0
+    },
+    "wsn_light_max": {
+      "pearson_r": 0.7778,
+      "pearson_p": 1.66e-226,
+      "spearman_rho": 0.8587,
+      "spearman_p": 0.0
+    },
+    "wsn_light_p90": {
+      "pearson_r": 0.9089,
+      "pearson_p": 0.0,
+      "spearman_rho": 0.9039,
+      "spearman_p": 0.0
+    },
+    "wsn_temp": {
+      "pearson_r": 0.6008,
+      "pearson_p": 2.98e-110,
+      "spearman_rho": 0.633,
+      "spearman_p": 8.99e-126
+    },
+    "wsn_humidity": {
+      "pearson_r": -0.3546,
+      "pearson_p": 2.43e-34,
+      "spearman_rho": -0.3862,
+      "spearman_p": 6.08e-41
+    },
+    "nrel_temp": {
+      "pearson_r": 0.7971,
+      "pearson_p": 6.79e-246,
+      "spearman_rho": 0.7742,
+      "spearman_p": 3.81e-223
+    },
+    "nrel_humidity": {
+      "pearson_r": -0.8856,
+      "pearson_p": 0.0,
+      "spearman_rho": -0.8511,
+      "spearman_p": 0.0
+    },
+    "solar_zenith_angle": {
+      "pearson_r": -0.8541,
+      "pearson_p": 5.54e-318,
+      "spearman_rho": -0.9209,
+      "spearman_p": 0.0
+    }
+  }
+}

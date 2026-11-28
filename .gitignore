@@ -1,0 +1,13 @@
+﻿# Virtual environment & Python cache
+.venv/
+__pycache__/
+*.pyc
+
+# Raw datasets & archives (too large for GitHub; re-downloadable)
+data/raw/
+downloaded_datasets/
+
+# Personal notes & local OS junk
+self-notes/
+.DS_Store
+Thumbs.db

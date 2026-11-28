@@ -1,0 +1,28 @@
+{
+  "train_samples": 891,
+  "test_samples": 223,
+  "features": [
+    "wsn_light_mean",
+    "wsn_temp",
+    "wsn_humidity",
+    "hour_sin",
+    "hour_cos"
+  ],
+  "linear_regression": {
+    "r2": 0.8894,
+    "mae_wm2": 58.0,
+    "rmse_wm2": 96.16
+  },
+  "random_forest": {
+    "r2": 0.9784,
+    "mae_wm2": 19.32,
+    "rmse_wm2": 42.47
+  },
+  "feature_importance": {
+    "wsn_light_mean": 0.8341,
+    "wsn_temp": 0.0099,
+    "wsn_humidity": 0.0053,
+    "hour_sin": 0.0227,
+    "hour_cos": 0.1279
+  }
+}
