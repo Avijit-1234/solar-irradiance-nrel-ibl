@@ -33,7 +33,7 @@ Raw datasets are excluded from this repository due to file size limits (`data/ra
 </p>
 
 
-## Project Motivation: Why a Virtual Solar Sensor?
+## Project: Virtual Solar Sensor?
 
 Measuring solar Global Horizontal Irradiance (GHI, $\text{W/m}^2$) accurately on the ground normally requires a research-grade **pyranometer** (a glass-domed thermopile sensor). By contrast, indoor Wireless Sensor Network (WSN) motes use inexpensive photodiodes that measure illuminance in **Lux** ($\text{lm/m}^2$).
 
