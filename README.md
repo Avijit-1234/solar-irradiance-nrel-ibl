@@ -32,6 +32,7 @@ Raw datasets are excluded from this repository due to file size limits (`data/ra
   ────────── ❦ ──────────
 </p>
 
+
 ## Project Motivation: Why a Virtual Solar Sensor?
 
 Measuring solar Global Horizontal Irradiance (GHI, $\text{W/m}^2$) accurately on the ground normally requires a research-grade **pyranometer** (a glass-domed thermopile sensor). By contrast, indoor Wireless Sensor Network (WSN) motes use inexpensive photodiodes that measure illuminance in **Lux** ($\text{lm/m}^2$).
@@ -59,6 +60,7 @@ flowchart LR
 <p align="center">
   ────────── ❖ ──────────
 </p>
+
 
 ## Feature Dictionary & Cross-Dataset Bridge
 
@@ -102,21 +104,16 @@ Telemetry was logged roughly every **31 seconds** across **54 Mica2Dot** motes (
   ────────── ❦ ──────────
 </p>
 
+
 ## Stage 1: Data Cleaning, Fault Filtering & Temporal Merge
 
 Implemented in `src/01_preprocess_and_merge.py`. Raw WSN logs contain out-of-order timestamps and severe low-voltage ADC saturation faults (most visibly `~122°C` temperature spikes and negative humidity readings when battery voltage drops below `2.4 V`).
 
 ```mermaid
-flowchart TD
-    subgraph NREL ["NREL Ground Truth"]
-        L1["Read nrel_2004.csv<br/>Build PST Timestamps"] --> L2["Clip GHI, DNI, DHI >= 0<br/>Slice WSN Date Window"]
-    end
-    subgraph WSN ["Intel Berkeley WSN"]
-        R1["Filter Faults (30.48%)<br/>V: 2.4–3.5V, T: 0–50°C"] --> R2["Sort Chronologically<br/>Resample 31s to 30-min"]
-    end
-    L2 --> M1["Left Join on 30-min Timestamp<br/>1,198 Overlapping Intervals"]
-    R2 --> M1
-    M1 --> M2["Interpolate Gaps <= 2h (21 rows)<br/>Drop Long Outages (84 rows) -> 1,114 Clean Rows"]
+flowchart LR
+    L1["NREL CSV<br/>Build PST Timestamps<br/>Clip GHI, DNI, DHI ≥ 0"] --> M1["Left Join on<br/>30-min Timestamp<br/>1,198 Intervals"]
+    R1["Intel Berkeley WSN<br/>Drop 30.48% Faults<br/>Resample 31s to 30-min"] --> M1
+    M1 --> M2["Interpolate Gaps ≤ 2h (21)<br/>Drop Outages (84)<br/>1,114 Clean Rows"]
 ```
 
 ### Cleaning & Merge Summary
@@ -141,6 +138,7 @@ flowchart TD
 <p align="center">
   ──────── · ✦ · ────────
 </p>
+
 
 ## Stage 2: Solar PV Physics & Exploratory Data Analysis
 
@@ -176,6 +174,7 @@ $$P_{\text{out}} = \max\!\left(0,\; \frac{A \cdot \eta \cdot GHI \cdot f_T}{1000
   ──────── · ✦ · ────────
 </p>
 
+
 ## Stage 3: Machine Learning Calibration & Model Choice
 
 Implemented in `src/03_train_ml_model.py`.
@@ -184,18 +183,22 @@ Implemented in `src/03_train_ml_model.py`.
 
 Raw hour values (`0.0` to `23.5`) introduce an artificial discontinuity at midnight (`23.5` appears numerically far from `0.0`). To preserve circular 24-hour continuity, time of day is projected onto the unit circle:
 
-$$\text{hour\_sin} = \sin\!\left(\frac{2\pi \cdot \text{hour}}{24}\right), \qquad \text{hour\_cos} = \cos\!\left(\frac{2\pi \cdot \text{hour}}{24}\right)$$
+$$
+\text{hour}_{\sin} = \sin\!\left(\frac{2\pi \cdot \text{hour}}{24}\right), \qquad \text{hour}_{\cos} = \cos\!\left(\frac{2\pi \cdot \text{hour}}{24}\right)
+$$
 
 The final 5-feature input vector is:
 
-$$X = \left[\;\text{wsn\_light\_mean},\;\; \text{wsn\_temp},\;\; \text{wsn\_humidity},\;\; \text{hour\_sin},\;\; \text{hour\_cos}\;\right] \;\longrightarrow\; y = GHI$$
+$$
+X = \left[\;\text{light}_{\text{mean}},\;\; \text{temp}_{\text{wsn}},\;\; \text{humidity}_{\text{wsn}},\;\; \text{hour}_{\sin},\;\; \text{hour}_{\cos}\;\right] \;\longrightarrow\; y = GHI
+$$
 
 ```mermaid
 flowchart LR
-    X["5 Input Features<br/>Light, Temp, RH<br/>hour_sin, hour_cos"] --> SP["80/20 Split<br/>random_state=42"]
+    X["5 Input Features<br/>Light, Temp, RH<br/>hour_sin, hour_cos"] --> SP["80/20 Split<br/>random_state = 42"]
     SP --> LR["StandardScaler +<br/>Linear Regression"]
     SP --> RF["Random Forest<br/>200 Trees, Depth 12"]
-    LR --> EV["Clamp GHI >= 0<br/>Evaluate R², MAE, RMSE"]
+    LR --> EV["Clamp GHI ≥ 0<br/>Evaluate R², MAE, RMSE"]
     RF --> EV
     EV --> JB["Export Deployed Model<br/>solar_rf_model.joblib"]
 ```
@@ -216,6 +219,7 @@ flowchart LR
   ────────── ❦ ──────────
 </p>
 
+
 ## Interactive Streamlit Dashboard (`src/app.py`)
 
 Deployed live at [solar-irradiance-nrel-ibl.streamlit.app](https://solar-irradiance-nrel-ibl.streamlit.app) with four interactive views:
@@ -228,6 +232,7 @@ Deployed live at [solar-irradiance-nrel-ibl.streamlit.app](https://solar-irradia
 <p align="center">
   ────────── ⁂ ──────────
 </p>
+
 
 ## Repository Structure
 
