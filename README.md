@@ -163,7 +163,9 @@ $$f_T = 1 - \beta \left(T_{\text{cell}} - 25\right)$$
 
 3. **Electrical Power Output ($\text{kW}$) & 30-Minute Energy Yield ($\text{kWh}$):**
 
-$$P_{\text{out}} = \max\!\left(0,\; \frac{A \cdot \eta \cdot GHI \cdot f_T}{1000}\right), \qquad E_{30\text{m}} = P_{\text{out}} \times 0.5$$
+$$
+P_{\text{out}} = \max\left(0, \frac{A \cdot \eta \cdot GHI \cdot f_T}{1000}\right), \qquad E_{30\text{m}} = P_{\text{out}} \times 0.5
+$$
 
 ### Statistical Analysis & Visual Diagnostics
 
@@ -184,13 +186,13 @@ Implemented in `src/03_train_ml_model.py`.
 Raw hour values (`0.0` to `23.5`) introduce an artificial discontinuity at midnight (`23.5` appears numerically far from `0.0`). To preserve circular 24-hour continuity, time of day is projected onto the unit circle:
 
 $$
-\text{hour}_{\sin} = \sin\!\left(\frac{2\pi \cdot \text{hour}}{24}\right), \qquad \text{hour}_{\cos} = \cos\!\left(\frac{2\pi \cdot \text{hour}}{24}\right)
+\text{hour}_{\sin} = \sin\left(\frac{2\pi \cdot \text{hour}}{24}\right), \qquad \text{hour}_{\cos} = \cos\left(\frac{2\pi \cdot \text{hour}}{24}\right)
 $$
 
 The final 5-feature input vector is:
 
 $$
-X = \left[\;\text{light}_{\text{mean}},\;\; \text{temp}_{\text{wsn}},\;\; \text{humidity}_{\text{wsn}},\;\; \text{hour}_{\sin},\;\; \text{hour}_{\cos}\;\right] \;\longrightarrow\; y = GHI
+X = \left[\text{light}_{\text{mean}}, \text{temp}_{\text{wsn}}, \text{humidity}_{\text{wsn}}, \text{hour}_{\sin}, \text{hour}_{\cos}\right] \longrightarrow y = GHI
 $$
 
 ```mermaid
@@ -210,7 +212,7 @@ flowchart LR
 | **Linear Regression** *(Baseline)* | `StandardScaler` + `LinearRegression` | Establishes a linear calibration floor. Underfits because indoor fluorescent lights create a non-zero baseline lux floor during mornings/evenings and non-linear daytime saturation. |
 | **Random Forest Regressor** *(Selected)* | `n_estimators=200`, `max_depth=12`, `min_samples_leaf=2`, `random_state=42` | Captures non-linear interactions between indoor illuminance, thermal lag, humidity, and solar hour without requiring feature scaling; resistant to residual sensor noise. |
 
-* **Physical Post-Processing:** All raw predictions are clamped via $\hat{y} = \max(0,\; \hat{y}_{\text{raw}})$ to enforce physical non-negativity at night.
+* **Physical Post-Processing:** All raw predictions are clamped via $\hat{y} = \max(0, \hat{y}_{\text{raw}})$ to enforce physical non-negativity at night.
 * **Metrics & Artifacts:** Exact test-set scores ($R^2$, MAE, RMSE) and Gini feature importances are logged in [`models/model_metrics.json`](models/model_metrics.json), with per-timestamp test predictions stored in [`data/processed/test_predictions.csv`](data/processed/test_predictions.csv).
 
 ![Actual vs Predicted GHI](outputs/actual_vs_predicted_ghi.png)
