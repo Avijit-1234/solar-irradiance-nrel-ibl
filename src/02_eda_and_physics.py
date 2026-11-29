@@ -4,6 +4,7 @@ import matplotlib
 
 matplotlib.use("Agg")  # Non-interactive backend so script saves PNGs without pausing
 import matplotlib.pyplot as plt
+plt.rcParams["savefig.dpi"] = 400
 import numpy as np
 import pandas as pd
 import seaborn as sns
@@ -119,7 +120,7 @@ def plot_correlation_heatmap(df: pd.DataFrame) -> None:
         pad=14,
     )
     plt.tight_layout()
-    plt.savefig(OUT_DIR / "eda_correlation_heatmap.png", dpi=150)
+    plt.savefig(OUT_DIR / "eda_correlation_heatmap.png", dpi=400)
     plt.close()
 
 
@@ -187,7 +188,7 @@ def plot_diurnal_curve(df: pd.DataFrame) -> None:
         pad=12,
     )
     plt.tight_layout()
-    plt.savefig(OUT_DIR / "diurnal_irradiance_curve.png", dpi=150)
+    plt.savefig(OUT_DIR / "diurnal_irradiance_curve.png", dpi=400)
     plt.close()
 
 
@@ -229,7 +230,7 @@ def plot_wsn_spatial_topology(mote_df: pd.DataFrame) -> None:
     )
     plt.grid(True, linestyle="--", alpha=0.4)
     plt.tight_layout()
-    plt.savefig(OUT_DIR / "wsn_spatial_topology.png", dpi=150)
+    plt.savefig(OUT_DIR / "wsn_spatial_topology.png", dpi=400)
     plt.close()
 
 
@@ -278,7 +279,7 @@ def plot_fault_comparison(raw_sample: pd.DataFrame) -> None:
         y=1.02,
     )
     plt.tight_layout()
-    plt.savefig(OUT_DIR / "fault_voltage_vs_temp.png", dpi=150, bbox_inches="tight")
+    plt.savefig(OUT_DIR / "fault_voltage_vs_temp.png", dpi=400, bbox_inches="tight")
     plt.close()
 
 

@@ -5,6 +5,7 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+plt.rcParams["savefig.dpi"] = 400
 import numpy as np
 import pandas as pd
 from sklearn.ensemble import RandomForestRegressor
@@ -98,7 +99,7 @@ def plot_actual_vs_predicted(
         y=1.02,
     )
     plt.tight_layout()
-    plt.savefig(OUT_DIR / "actual_vs_predicted_ghi.png", dpi=150, bbox_inches="tight")
+    plt.savefig(OUT_DIR / "actual_vs_predicted_ghi.png", dpi=400, bbox_inches="tight")
     plt.close()
 
 
@@ -126,7 +127,7 @@ def plot_feature_importance(model: RandomForestRegressor, feature_names: list[st
     plt.title("Random Forest Feature Importance for Virtual Solar Sensing", fontweight="bold")
     plt.grid(axis="x", linestyle="--", alpha=0.4)
     plt.tight_layout()
-    plt.savefig(OUT_DIR / "feature_importance.png", dpi=150)
+    plt.savefig(OUT_DIR / "feature_importance.png", dpi=400)
     plt.close()
 
 
